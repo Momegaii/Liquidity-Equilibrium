@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>Splinterlands Land: Liquidity Equilibrium</title>
+  <title>Liquidity Equilibrium & Land Model</title>
   <!-- Chart.js for clean plotting -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
@@ -49,6 +49,27 @@
     }
 
     .container { max-width: 1280px; margin: 0 auto; }
+
+    /* ---------- SECTION DIVIDER ---------- */
+    .section-divider {
+      margin: 3rem 0 2rem;
+      border-top: 1px dashed var(--border-accent);
+      position: relative;
+      text-align: center;
+    }
+    .section-divider span {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-deep);
+      padding: 0 1rem;
+      color: var(--lime);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
 
     /* ---------- HEADER ---------- */
     .header {
@@ -277,6 +298,71 @@
 </head>
 <body>
 <div class="container">
+  
+  <!-- ========================================== -->
+  <!-- SECTION 1: ORIGINAL LIQUIDITY EQUILIBRIUM  -->
+  <!-- ========================================== -->
+  <div class="header">
+    <h1>
+      <span>Liquidity <span class="accent">Equilibrium</span></span>
+    </h1>
+    <span class="live-badge"><span class="dot"></span> Live Model</span>
+  </div>
+  <div class="subhead">
+    Escalation per 25×accounts EC · glint net & sales · USD conversion · real-time multipliers
+  </div>
+
+  <div class="settings-panel">
+    <div class="input-grid">
+      <div class="input-item"><label>spsw</label><input type="number" id="spsw" value="1.2" step="0.1" min="0" inputmode="decimal"></div>
+      <div class="input-item"><label>wr</label><input type="number" id="wr" value="0.55" step="0.01" min="0" max="1" inputmode="decimal"></div>
+      <div class="input-item"><label>gimm</label><input type="number" id="gimm" value="10" step="1" min="0" inputmode="decimal"></div>
+      <div class="input-item"><label>g_eos</label><input type="number" id="g_eos" value="8" step="1" min="0" inputmode="decimal"></div>
+      <div class="input-item"><label>EC/battle</label><input type="number" id="ec_cost" value="10" step="1" min="0" inputmode="decimal"></div>
+      <div class="input-item"><label>battles/day</label><input type="number" id="b" value="30" step="1" min="0" inputmode="numeric"></div>
+      <div class="input-item"><label>free battles</label><input type="number" id="free" value="5" step="1" min="0" inputmode="numeric"></div>
+      <div class="input-item"><label>days</label><input type="number" id="day" value="30" step="1" min="1" inputmode="numeric"></div>
+      <div class="input-item"><label>accounts</label><input type="number" id="accounts" value="4" step="1" min="1" inputmode="numeric"></div>
+      <div class="input-item"><label>escal. factor</label><input type="number" id="escalation" value="1.5" step="0.1" min="1" inputmode="decimal"></div>
+      <div class="input-item"><label>scrolls (sales)</label><input type="number" id="scrolls" value="520" step="10" min="0" inputmode="numeric"></div>
+      <div class="input-item"><label>USD per SPS</label><input type="number" id="usd_per_sps" value="0.05" step="0.01" min="0" inputmode="decimal"></div>
+    </div>
+    <div class="settings-footer">
+      <span class="chip">⚡ step = 25 × accounts → <strong id="stepDisplay">100</strong> EC</span>
+      <span class="chip">💵 <strong id="usdRateDisplay">$0.05</strong> / SPS</span>
+    </div>
+  </div>
+
+  <div class="metrics-grid" id="metricsContainer"></div>
+
+  <div class="plots-row">
+    <div class="chart-card"><div class="chart-title">SPS earnings <span class="hint">× multiplier</span></div><div class="chart-container"><canvas id="chartSps"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Glint net <span class="hint">× multiplier</span></div><div class="chart-container"><canvas id="chartGlint"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">Sales <span class="hint">× multiplier</span></div><div class="chart-container"><canvas id="chartSales"></canvas></div></div>
+  </div>
+
+  <div class="df-preview">
+    <div class="df-title">📊 Multiplier breakdown</div>
+    <table id="dfTable">
+      <thead>
+        <tr><th>multiplier</th><th>sps</th><th>glint</th><th>sales</th><th>sps (USD)</th></tr>
+      </thead>
+      <tbody id="dfBody"></tbody>
+    </table>
+  </div>
+
+  <div class="footnote">
+    glint net includes EOS · reserve & days-until-zero based on current net daily · all values real-time
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECTION DIVIDER                            -->
+  <!-- ========================================== -->
+  <div class="section-divider"><span>Land Calculator</span></div>
+
+  <!-- ========================================== -->
+  <!-- SECTION 2: SPLINTERLANDS LAND CALCULATOR   -->
+  <!-- ========================================== -->
   <div class="header">
     <h1>
       <span>Land <span class="accent">Equilibrium</span></span>
@@ -287,45 +373,17 @@
     Splinterlands Grain Production · USD/DEC conversion · Plot & Synergy Multipliers
   </div>
 
-  <!-- settings / inputs -->
   <div class="settings-panel">
     <div class="input-grid">
-      <div class="input-item">
-        <label>Base PP / Card</label>
-        <input type="number" id="pp" value="10000" step="1000" min="0" inputmode="decimal">
-      </div>
-      <div class="input-item">
-        <label>Cards / Plot</label>
-        <input type="number" id="num_crd" value="5" step="1" min="1" max="6" inputmode="numeric">
-      </div>
-      <div class="input-item">
-        <label>Total Plots</label>
-        <input type="number" id="plts" value="10" step="1" min="1" inputmode="numeric">
-      </div>
-      <div class="input-item">
-        <label>Element Synergy</label>
-        <input type="number" id="synergy" value="0.10" step="0.05" min="0" max="1" inputmode="decimal">
-      </div>
-      <div class="input-item">
-        <label>Plot Bonus (Rare/Epic)</label>
-        <input type="number" id="plot_bonus" value="0.10" step="0.05" min="0" max="2" inputmode="decimal">
-      </div>
-      <div class="input-item">
-        <label>Totem Bonus</label>
-        <input type="number" id="totem" value="0.25" step="0.05" min="0" max="2" inputmode="decimal">
-      </div>
-      <div class="input-item">
-        <label>Harvest Cycle (Days)</label>
-        <input type="number" id="days" value="4" step="1" min="1" max="6" inputmode="numeric">
-      </div>
-      <div class="input-item">
-        <label>Grain → DEC Rate</label>
-        <input type="number" id="decswp" value="0.007" step="0.001" min="0.001" inputmode="decimal">
-      </div>
-      <div class="input-item">
-        <label>DEC → USD Rate</label>
-        <input type="number" id="usd_dec" value="0.0005" step="0.0001" min="0.0001" inputmode="decimal">
-      </div>
+      <div class="input-item"><label>Base PP / Card</label><input type="number" id="pp" value="10000" step="1000" min="0" inputmode="decimal"></div>
+      <div class="input-item"><label>Cards / Plot</label><input type="number" id="num_crd" value="5" step="1" min="1" max="6" inputmode="numeric"></div>
+      <div class="input-item"><label>Total Plots</label><input type="number" id="plts" value="10" step="1" min="1" inputmode="numeric"></div>
+      <div class="input-item"><label>Element Synergy</label><input type="number" id="synergy" value="0.10" step="0.05" min="0" max="1" inputmode="decimal"></div>
+      <div class="input-item"><label>Plot Bonus (Rare/Epic)</label><input type="number" id="plot_bonus" value="0.10" step="0.05" min="0" max="2" inputmode="decimal"></div>
+      <div class="input-item"><label>Totem Bonus</label><input type="number" id="totem" value="0.25" step="0.05" min="0" max="2" inputmode="decimal"></div>
+      <div class="input-item"><label>Harvest Cycle (Days)</label><input type="number" id="days" value="4" step="1" min="1" max="6" inputmode="numeric"></div>
+      <div class="input-item"><label>Grain → DEC Rate</label><input type="number" id="decswp" value="0.007" step="0.001" min="0.001" inputmode="decimal"></div>
+      <div class="input-item"><label>DEC → USD Rate</label><input type="number" id="usd_dec" value="0.0005" step="0.0001" min="0.0001" inputmode="decimal"></div>
     </div>
     <div class="settings-footer">
       <span class="chip">🌾 Harvest Tax: <strong>10%</strong></span>
@@ -335,183 +393,205 @@
     </div>
   </div>
 
-  <!-- metric cards -->
-  <div class="metrics-grid" id="metricsContainer"></div>
+  <div class="metrics-grid" id="landMetricsContainer"></div>
 
-  <!-- charts row -->
   <div class="plots-row">
-    <div class="chart-card">
-      <div class="chart-title">Daily Grain Output <span class="hint">(after tax)</span></div>
-      <div class="chart-container"><canvas id="chartGrain"></canvas></div>
-    </div>
-    <div class="chart-card">
-      <div class="chart-title">DEC Output <span class="hint">(Cycle vs Week)</span></div>
-      <div class="chart-container"><canvas id="chartDec"></canvas></div>
-    </div>
-    <div class="chart-card">
-      <div class="chart-title">USD Profit <span class="hint">(after swap fees)</span></div>
-      <div class="chart-container"><canvas id="chartUsd"></canvas></div>
-    </div>
+    <div class="chart-card"><div class="chart-title">Daily Grain Output <span class="hint">(after tax)</span></div><div class="chart-container"><canvas id="chartGrain"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">DEC Output <span class="hint">(Cycle vs Week)</span></div><div class="chart-container"><canvas id="chartDec"></canvas></div></div>
+    <div class="chart-card"><div class="chart-title">USD Profit <span class="hint">(after swap fees)</span></div><div class="chart-container"><canvas id="chartUsd"></canvas></div></div>
   </div>
 
-  <!-- dataframe table -->
   <div class="df-preview">
     <div class="df-title">📊 Output Breakdown</div>
-    <table id="dfTable">
+    <table id="landTable">
       <thead>
-        <tr>
-          <th>Timeframe</th>
-          <th>Net Grain</th>
-          <th>DEC (Before Fee)</th>
-          <th>DEC (After Fee)</th>
-          <th>USD Value</th>
-        </tr>
+        <tr><th>Timeframe</th><th>Net Grain</th><th>DEC (Before Fee)</th><th>DEC (After Fee)</th><th>USD Value</th></tr>
       </thead>
-      <tbody id="dfBody"></tbody>
+      <tbody id="landBody"></tbody>
     </table>
   </div>
 
   <div class="footnote">
     Based on Splinterlands Land Mechanics · food consumption uses Base PP · harvest tax 10% · swap fee 10%
   </div>
+
 </div>
 
 <script>
+  // ==========================================
+  // SCRIPT 1: LIQUIDITY EQUILIBRIUM (ORIGINAL)
+  // ==========================================
   (function() {
-    // ---------- DOM refs ----------
     const inputs = {
-      pp: document.getElementById('pp'),
-      num_crd: document.getElementById('num_crd'),
-      plts: document.getElementById('plts'),
-      synergy: document.getElementById('synergy'),
-      plot_bonus: document.getElementById('plot_bonus'),
-      totem: document.getElementById('totem'),
-      days: document.getElementById('days'),
-      decswp: document.getElementById('decswp'),
-      usd_dec: document.getElementById('usd_dec'),
+      spsw: document.getElementById('spsw'), wr: document.getElementById('wr'),
+      gimm: document.getElementById('gimm'), g_eos: document.getElementById('g_eos'),
+      ec_cost: document.getElementById('ec_cost'), b: document.getElementById('b'),
+      free: document.getElementById('free'), day: document.getElementById('day'),
+      accounts: document.getElementById('accounts'), escalation: document.getElementById('escalation'),
+      scrolls: document.getElementById('scrolls'), usd_per_sps: document.getElementById('usd_per_sps'),
     };
 
+    const stepDisplay = document.getElementById('stepDisplay');
+    const usdRateDisplay = document.getElementById('usdRateDisplay');
     const metricsContainer = document.getElementById('metricsContainer');
     const dfBody = document.getElementById('dfBody');
 
-    // charts instances
-    let chartGrain, chartDec, chartUsd;
+    let chartSps, chartGlint, chartSales;
+    const val = (id) => { let n = parseFloat(inputs[id].value); return isNaN(n) ? 0 : n; };
 
-    // ---------- helper ----------
-    const val = (id) => {
-      const el = inputs[id];
-      let n = parseFloat(el.value);
-      return isNaN(n) ? 0 : n;
-    };
+    class Liq {
+      constructor({ spsw, wr, gimm, g_eos, ec_cost_per_battle, b, free, day, accounts = 4, escalation_factor = 1.5 }) {
+        this.spsw = spsw; this.wr = wr; this.gimm = gimm; this.g_eos = g_eos;
+        this.ec_cost_per_battle = ec_cost_per_battle; this.b = b; this.free = free; this.day = day;
+        this.accounts = accounts; this.escalation_step = 25 * this.accounts; this.escalation_factor = escalation_factor;
+      }
+      wins_per_day() { return this.b * this.wr; }
+      paid_battles_per_day() { return Math.max(0, this.b - this.free); }
+      calc_sps_per_day() { return this.wins_per_day() * this.spsw; }
+      calc_sps() { return this.calc_sps_per_day() * this.day; }
 
-    // ---------- core class ----------
-    class LandModel {
-      constructor({ pp, num_crd, plts, synergy, plot_bonus, totem, days, decswp, usd_dec }) {
-        this.pp = pp;
-        this.num_crd = num_crd;
-        this.plts = plts;
-        this.synergy = synergy;
-        this.plot_bonus = plot_bonus;
-        this.totem = totem;
-        this.days = days;
-        this.decswp = decswp;
-        this.usd_dec = usd_dec;
-
-        // Constants
-        this.prod_rate = 0.02;
-        this.eat_rate = 0.01;
-        this.tax = 0.10;
-        this.swap_fee = 0.10;
+      calc_ec_cost(paid_battles) {
+        if (paid_battles <= 0) return 0.0;
+        let total = 0.0, remaining = paid_battles, tier = 0;
+        while (remaining > 0) {
+          const batch = Math.min(this.escalation_step, remaining);
+          const tier_cost = this.ec_cost_per_battle * Math.pow(this.escalation_factor, tier);
+          total += batch * tier_cost; remaining -= batch; tier += 1;
+        }
+        return total;
       }
 
-      calculate(overrideDays = null) {
-        const runDays = overrideDays !== null ? overrideDays : this.days;
-        const hours = runDays * 24;
-
-        const basePPPerPlot = this.pp * this.num_crd;
-        const totalBasePP = basePPPerPlot * this.plts;
-
-        // Total multiplier (Synergy + Plot Bonus + Totem)
-        const totalBonus = this.synergy + this.plot_bonus + this.totem;
-        const boostedPPPerPlot = basePPPerPlot * (1 + totalBonus);
-        const totalBoostedPP = boostedPPPerPlot * this.plts;
-
-        // Gross, Cons, Net
-        const gross = totalBoostedPP * this.prod_rate * hours;
-        const cons = totalBasePP * this.eat_rate * hours;
-        const netBeforeTax = gross - cons;
-        const netAfterTax = netBeforeTax * (1 - this.tax);
-
-        // Swaps
-        const decBeforeFee = netAfterTax * this.decswp;
-        const decAfterFee = decBeforeFee * (1 - this.swap_fee);
-        const usdValue = decAfterFee * this.usd_dec;
-
-        return {
-          basePPPerPlot,
-          totalBasePP,
-          totalBonus,
-          totalBoostedPP,
-          gross,
-          cons,
-          netAfterTax,
-          decBeforeFee,
-          decAfterFee,
-          usdValue
-        };
+      calc_g_breakdown() {
+        const wins_d = this.wins_per_day(), paid_d = this.paid_battles_per_day();
+        const imm_daily = wins_d * this.gimm, cost_daily = this.calc_ec_cost(paid_d);
+        const net_daily = imm_daily - cost_daily, eos_daily = wins_d * this.g_eos;
+        const season_net = (net_daily * this.day) + (eos_daily * this.day);
+        return { wins_per_day: wins_d, paid_battles_per_day: paid_d, imm_daily, cost_daily, net_daily, eos_daily, season_net };
+      }
+      calc_g() { return this.calc_g_breakdown().season_net; }
+      is_glint_positive() { return this.calc_g_breakdown().net_daily >= 0; }
+      days_until_glint_zero(reserve) { const net_daily = this.calc_g_breakdown().net_daily; if (net_daily >= 0) return Infinity; return reserve / Math.abs(net_daily); }
+      required_reserve(buffer = 0.0) { const net_daily = this.calc_g_breakdown().net_daily; if (net_daily >= 0) return 0.0; return Math.abs(net_daily) * this.day * (1 + buffer); }
+      Sales(scrolls = 520.0) { const common = 5, rare = 5, epic = 5, legendary = 2; return (common * 0.05 + rare * 0.25 + epic * 0.39 + legendary * 1.5) * (scrolls / 5); }
+      dt(scrolls = 520.0) {
+        const sps = this.calc_sps(), glint = this.calc_g(), sales = this.Sales(scrolls);
+        return [1, 2, 3, 5].map(m => ({ multiplier: m, sps: sps * m, glint: glint * m, sales: sales * m }));
       }
     }
 
-    // ---------- update UI ----------
     function updateAll() {
-      const pp = val('pp');
-      const num_crd = val('num_crd');
-      const plts = val('plts');
-      const synergy = val('synergy');
-      const plot_bonus = val('plot_bonus');
-      const totem = val('totem');
-      const days = Math.max(1, val('days'));
-      const decswp = val('decswp');
-      const usd_dec = val('usd_dec');
+      const spsw = val('spsw'), wr = val('wr'), gimm = val('gimm'), g_eos = val('g_eos');
+      const ec_cost = val('ec_cost'), b = val('b'), free = val('free');
+      const day = Math.max(1, val('day')), accounts = Math.max(1, val('accounts'));
+      const escalation_factor = Math.max(1, val('escalation')), scrolls = Math.max(0, val('scrolls'));
+      const usd_per_sps = Math.max(0, val('usd_per_sps'));
+
+      stepDisplay.textContent = `${25 * accounts}`;
+      usdRateDisplay.textContent = `$${usd_per_sps.toFixed(2)}`;
+
+      const liq = new Liq({ spsw, wr, gimm, g_eos, ec_cost_per_battle: ec_cost, b, free, day, accounts, escalation_factor });
+      const bd = liq.calc_g_breakdown(), sps = liq.calc_sps(), glint = liq.calc_g(), sales = liq.Sales(scrolls);
+      const sps_usd = sps * usd_per_sps, sps_daily_usd = liq.calc_sps_per_day() * usd_per_sps;
+      const netDaily = bd.net_daily, isPositive = netDaily >= 0;
+      const daysZero = liq.days_until_glint_zero(1000), reserveRequired = liq.required_reserve(0.0);
+
+      const cards = [
+        { label: 'SPS Total', value: sps.toFixed(1), sub: `daily: ${liq.calc_sps_per_day().toFixed(2)} · <span class="usd-tag">$${sps_usd.toFixed(2)}</span>`, highlight: true },
+        { label: 'Glint Net Season', value: glint.toFixed(1), sub: `daily net: ${netDaily.toFixed(2)}`, highlight: true, badge: isPositive ? { text: '✓ positive', class: 'positive' } : { text: '⚠ negative', class: 'negative' } },
+        { label: 'Sales Scrolls', value: sales.toFixed(1), sub: `scrolls: ${scrolls} · per 5: ${liq.Sales(5).toFixed(2)}`, highlight: true },
+        { label: 'SPS Value (USD)', value: `$${sps_usd.toFixed(2)}`, sub: `rate: $${usd_per_sps.toFixed(2)} / SPS · daily: $${sps_daily_usd.toFixed(2)}`, highlight: true },
+        { label: 'EC Cost / Day', value: bd.cost_daily.toFixed(1), sub: `paid battles: ${bd.paid_battles_per_day}`, highlight: false },
+        { label: 'Immortal Glint / Day', value: bd.imm_daily.toFixed(1), sub: `wins/day: ${bd.wins_per_day.toFixed(1)}`, highlight: false },
+        { label: 'Required Reserve', value: reserveRequired.toFixed(1), sub: netDaily < 0 ? `for ${day} days (negative net)` : 'no reserve needed', highlight: false, badge: netDaily < 0 ? { text: 'deficit', class: 'negative' } : { text: 'safe', class: 'positive' } },
+        { label: 'Days Until Zero', value: daysZero === Infinity ? '∞' : daysZero.toFixed(1), sub: `reserve: 1000 glint`, highlight: false },
+      ];
+
+      metricsContainer.innerHTML = cards.map(c => `
+        <div class="metric-card ${c.highlight ? 'highlight' : ''}">
+          <div class="metric-label">${c.label}</div>
+          <div class="metric-value">${c.value}</div>
+          <div class="metric-sub">${c.sub} ${c.badge ? `<span class="badge ${c.badge.class}" style="margin-left:0.35rem;">${c.badge.text}</span>` : ''}</div>
+        </div>
+      `).join('');
+
+      dfBody.innerHTML = liq.dt(scrolls).map(r => `
+        <tr><td>×${r.multiplier}</td><td>${r.sps.toFixed(2)}</td><td>${r.glint.toFixed(2)}</td><td>${r.sales.toFixed(2)}</td><td class="usd-cell">$${(r.sps * usd_per_sps).toFixed(2)}</td></tr>
+      `).join('');
+
+      const mult = [1, 2, 3, 5];
+      if (chartSps) chartSps.destroy(); if (chartGlint) chartGlint.destroy(); if (chartSales) chartSales.destroy();
+      
+      const opts = {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: '#17201a', titleColor: '#a3e635', bodyColor: '#e8f0e8', borderColor: '#2a4a2e', borderWidth: 1, callbacks: { label: (ctx) => ` ${ctx.parsed.y.toFixed(1)}` } } },
+        scales: { y: { beginAtZero: true, grid: { color: '#1f2e21' }, ticks: { font: { size: 9 }, color: '#5a7a5e' } }, x: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#5a7a5e' } } },
+        elements: { point: { radius: 3, hoverRadius: 5 } }
+      };
+
+      chartSps = new Chart(document.getElementById('chartSps'), { type: 'line', data: { labels: mult.map(m => '×' + m), datasets: [{ data: mult.map(m => sps * m), borderColor: '#4ade80', backgroundColor: '#4ade8018', borderWidth: 2, pointBackgroundColor: '#4ade80', fill: true, tension: 0.25 }] }, options: opts });
+      chartGlint = new Chart(document.getElementById('chartGlint'), { type: 'line', data: { labels: mult.map(m => '×' + m), datasets: [{ data: mult.map(m => glint * m), borderColor: '#a3e635', backgroundColor: '#a3e63518', borderWidth: 2, pointBackgroundColor: '#a3e635', fill: true, tension: 0.25 }] }, options: opts });
+      chartSales = new Chart(document.getElementById('chartSales'), { type: 'line', data: { labels: mult.map(m => '×' + m), datasets: [{ data: mult.map(m => sales * m), borderColor: '#22c55e', backgroundColor: '#22c55e18', borderWidth: 2, pointBackgroundColor: '#22c55e', fill: true, tension: 0.25 }] }, options: opts });
+    }
+
+    Object.values(inputs).forEach(inp => { inp.addEventListener('input', updateAll); inp.addEventListener('change', updateAll); });
+    updateAll();
+  })();
+
+  // ==========================================
+  // SCRIPT 2: SPLINTERLANDS LAND CALCULATOR
+  // ==========================================
+  (function() {
+    const inputs = {
+      pp: document.getElementById('pp'), num_crd: document.getElementById('num_crd'),
+      plts: document.getElementById('plts'), synergy: document.getElementById('synergy'),
+      plot_bonus: document.getElementById('plot_bonus'), totem: document.getElementById('totem'),
+      days: document.getElementById('days'), decswp: document.getElementById('decswp'),
+      usd_dec: document.getElementById('usd_dec'),
+    };
+
+    const metricsContainer = document.getElementById('landMetricsContainer');
+    const dfBody = document.getElementById('landBody');
+
+    let chartGrain, chartDec, chartUsd;
+    const val = (id) => { let n = parseFloat(inputs[id].value); return isNaN(n) ? 0 : n; };
+
+    class LandModel {
+      constructor({ pp, num_crd, plts, synergy, plot_bonus, totem, days, decswp, usd_dec }) {
+        this.pp = pp; this.num_crd = num_crd; this.plts = plts;
+        this.synergy = synergy; this.plot_bonus = plot_bonus; this.totem = totem;
+        this.days = days; this.decswp = decswp; this.usd_dec = usd_dec;
+        this.prod_rate = 0.02; this.eat_rate = 0.01; this.tax = 0.10; this.swap_fee = 0.10;
+      }
+      calculate(overrideDays = null) {
+        const runDays = overrideDays !== null ? overrideDays : this.days;
+        const hours = runDays * 24;
+        const basePPPerPlot = this.pp * this.num_crd, totalBasePP = basePPPerPlot * this.plts;
+        const totalBonus = this.synergy + this.plot_bonus + this.totem;
+        const boostedPPPerPlot = basePPPerPlot * (1 + totalBonus), totalBoostedPP = boostedPPPerPlot * this.plts;
+        const gross = totalBoostedPP * this.prod_rate * hours;
+        const cons = totalBasePP * this.eat_rate * hours;
+        const netAfterTax = (gross - cons) * (1 - this.tax);
+        const decBeforeFee = netAfterTax * this.decswp;
+        const decAfterFee = decBeforeFee * (1 - this.swap_fee);
+        const usdValue = decAfterFee * this.usd_dec;
+        return { basePPPerPlot, totalBasePP, totalBonus, totalBoostedPP, gross, cons, netAfterTax, decBeforeFee, decAfterFee, usdValue };
+      }
+    }
+
+    function updateAll() {
+      const pp = val('pp'), num_crd = val('num_crd'), plts = val('plts'), synergy = val('synergy');
+      const plot_bonus = val('plot_bonus'), totem = val('totem'), days = Math.max(1, val('days'));
+      const decswp = val('decswp'), usd_dec = val('usd_dec');
 
       const model = new LandModel({ pp, num_crd, plts, synergy, plot_bonus, totem, days, decswp, usd_dec });
-      
-      const daily = model.calculate(1); // For daily averages
-      const cycle = model.calculate(days); // For the selected harvest cycle
-      const weekly = model.calculate(7); // For a 7-day week
+      const daily = model.calculate(1), cycle = model.calculate(days), weekly = model.calculate(7);
 
-      // ---------- METRIC CARDS ----------
       const cards = [
-        {
-          label: 'Net Grain / Day',
-          value: daily.netAfterTax.toFixed(0),
-          sub: `Total for ${days} days: ${cycle.netAfterTax.toFixed(0)}`,
-          highlight: true,
-        },
-        {
-          label: 'Weekly DEC (Net)',
-          value: weekly.decAfterFee.toFixed(0),
-          sub: `Daily avg: ${daily.decAfterFee.toFixed(1)} DEC`,
-          highlight: true,
-        },
-        {
-          label: 'Weekly USD Profit',
-          value: `$${weekly.usdValue.toFixed(2)}`,
-          sub: `Daily avg: $${daily.usdValue.toFixed(2)}`,
-          highlight: true,
-        },
-        {
-          label: 'Total Boosted PP',
-          value: daily.totalBoostedPP.toFixed(0),
-          sub: `Base: ${daily.totalBasePP.toFixed(0)} · Bonus: +${(daily.totalBonus*100).toFixed(0)}%`,
-          highlight: false,
-        },
-        {
-          label: 'Total Gross Grain',
-          value: cycle.gross.toFixed(0),
-          sub: `Worker Food: ${cycle.cons.toFixed(0)}`,
-          highlight: false,
-        }
+        { label: 'Net Grain / Day', value: daily.netAfterTax.toFixed(0), sub: `Total for ${days} days: ${cycle.netAfterTax.toFixed(0)}`, highlight: true },
+        { label: 'Weekly DEC (Net)', value: weekly.decAfterFee.toFixed(0), sub: `Daily avg: ${daily.decAfterFee.toFixed(1)} DEC`, highlight: true },
+        { label: 'Weekly USD Profit', value: `$${weekly.usdValue.toFixed(2)}`, sub: `Daily avg: $${daily.usdValue.toFixed(2)}`, highlight: true },
+        { label: 'Total Boosted PP', value: daily.totalBoostedPP.toFixed(0), sub: `Base: ${daily.totalBasePP.toFixed(0)} · Bonus: +${(daily.totalBonus*100).toFixed(0)}%`, highlight: false },
+        { label: 'Total Gross Grain', value: cycle.gross.toFixed(0), sub: `Worker Food: ${cycle.cons.toFixed(0)}`, highlight: false }
       ];
 
       metricsContainer.innerHTML = cards.map(c => `
@@ -522,96 +602,32 @@
         </div>
       `).join('');
 
-      // ---------- DATAFRAME TABLE ----------
-      const rows = [
-        { label: '1 Day', data: daily },
-        { label: `${days} Days (Cycle)`, data: cycle },
-        { label: '7 Days (Week)', data: weekly }
-      ];
+      const rows = [ { label: '1 Day', data: daily }, { label: `${days} Days (Cycle)`, data: cycle }, { label: '7 Days (Week)', data: weekly } ];
 
       dfBody.innerHTML = rows.map(r => `
         <tr>
-          <td>${r.label}</td>
-          <td>${r.data.netAfterTax.toFixed(0)}</td>
-          <td>${r.data.decBeforeFee.toFixed(1)}</td>
-          <td>${r.data.decAfterFee.toFixed(1)}</td>
-          <td class="usd-cell">$${r.data.usdValue.toFixed(2)}</td>
+          <td>${r.label}</td><td>${r.data.netAfterTax.toFixed(0)}</td><td>${r.data.decBeforeFee.toFixed(1)}</td><td>${r.data.decAfterFee.toFixed(1)}</td><td class="usd-cell">$${r.data.usdValue.toFixed(2)}</td>
         </tr>
       `).join('');
 
-      // ---------- CHARTS ----------
-      if (chartGrain) chartGrain.destroy();
-      if (chartDec) chartDec.destroy();
-      if (chartUsd) chartUsd.destroy();
+      if (chartGrain) chartGrain.destroy(); if (chartDec) chartDec.destroy(); if (chartUsd) chartUsd.destroy();
 
-      const commonOptions = {
+      const opts = {
         responsive: true, maintainAspectRatio: false,
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#17201a', titleColor: '#a3e635', bodyColor: '#e8f0e8',
-            borderColor: '#2a4a2e', borderWidth: 1,
-            callbacks: { label: (ctx) => ` ${ctx.parsed.y.toFixed(1)}` }
-          }
-        },
-        scales: {
-          y: { beginAtZero: true, grid: { color: '#1f2e21' }, ticks: { font: { size: 9 }, color: '#5a7a5e' } },
-          x: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#5a7a5e' } }
-        },
+        plugins: { legend: { display: false }, tooltip: { backgroundColor: '#17201a', titleColor: '#a3e635', bodyColor: '#e8f0e8', borderColor: '#2a4a2e', borderWidth: 1, callbacks: { label: (ctx) => ` ${ctx.parsed.y.toFixed(1)}` } } },
+        scales: { y: { beginAtZero: true, grid: { color: '#1f2e21' }, ticks: { font: { size: 9 }, color: '#5a7a5e' } }, x: { grid: { display: false }, ticks: { font: { size: 9 }, color: '#5a7a5e' } } },
         elements: { point: { radius: 3, hoverRadius: 5 } }
       };
-
       const labels = ['1 Day', `${days} Days`, '1 Week'];
 
-      chartGrain = new Chart(document.getElementById('chartGrain'), {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            data: [daily.netAfterTax, cycle.netAfterTax, weekly.netAfterTax],
-            borderColor: '#a3e635', backgroundColor: '#a3e63518',
-            borderWidth: 2, pointBackgroundColor: '#a3e635', fill: true, tension: 0.25,
-          }]
-        },
-        options: commonOptions,
-      });
-
-      chartDec = new Chart(document.getElementById('chartDec'), {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            data: [daily.decAfterFee, cycle.decAfterFee, weekly.decAfterFee],
-            borderColor: '#4ade80', backgroundColor: '#4ade8018',
-            borderWidth: 2, pointBackgroundColor: '#4ade80', fill: true, tension: 0.25,
-          }]
-        },
-        options: commonOptions,
-      });
-
-      chartUsd = new Chart(document.getElementById('chartUsd'), {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            data: [daily.usdValue, cycle.usdValue, weekly.usdValue],
-            borderColor: '#22c55e', backgroundColor: '#22c55e18',
-            borderWidth: 2, pointBackgroundColor: '#22c55e', fill: true, tension: 0.25,
-          }]
-        },
-        options: commonOptions,
-      });
+      chartGrain = new Chart(document.getElementById('chartGrain'), { type: 'line', data: { labels: labels, datasets: [{ data: [daily.netAfterTax, cycle.netAfterTax, weekly.netAfterTax], borderColor: '#a3e635', backgroundColor: '#a3e63518', borderWidth: 2, pointBackgroundColor: '#a3e635', fill: true, tension: 0.25 }] }, options: opts });
+      chartDec = new Chart(document.getElementById('chartDec'), { type: 'line', data: { labels: labels, datasets: [{ data: [daily.decAfterFee, cycle.decAfterFee, weekly.decAfterFee], borderColor: '#4ade80', backgroundColor: '#4ade8018', borderWidth: 2, pointBackgroundColor: '#4ade80', fill: true, tension: 0.25 }] }, options: opts });
+      chartUsd = new Chart(document.getElementById('chartUsd'), { type: 'line', data: { labels: labels, datasets: [{ data: [daily.usdValue, cycle.usdValue, weekly.usdValue], borderColor: '#22c55e', backgroundColor: '#22c55e18', borderWidth: 2, pointBackgroundColor: '#22c55e', fill: true, tension: 0.25 }] }, options: opts });
     }
 
-    // ---------- attach listeners ----------
-    Object.values(inputs).forEach(inp => {
-      inp.addEventListener('input', updateAll);
-      inp.addEventListener('change', updateAll);
-    });
-
-    // initial render
+    Object.values(inputs).forEach(inp => { inp.addEventListener('input', updateAll); inp.addEventListener('change', updateAll); });
     updateAll();
   })();
 </script>
 </body>
-                               </html>
+        </html>
