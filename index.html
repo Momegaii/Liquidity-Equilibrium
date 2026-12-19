@@ -4,10 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
   <title>Liquidity Equilibrium & Land Model</title>
-  <!-- Chart.js for clean plotting -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
-    /* ---------- RESET & BASE ---------- */
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -50,7 +48,6 @@
 
     .container { max-width: 1280px; margin: 0 auto; }
 
-    /* ---------- SECTION DIVIDER ---------- */
     .section-divider {
       margin: 3rem 0 2rem;
       border-top: 1px dashed var(--border-accent);
@@ -71,7 +68,6 @@
       letter-spacing: 0.1em;
     }
 
-    /* ---------- HEADER ---------- */
     .header {
       display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem 1rem; margin-bottom: 0.35rem;
     }
@@ -102,7 +98,6 @@
       padding-left: 0.9rem; border-left: 3px solid var(--green-mid); line-height: 1.4;
     }
 
-    /* ---------- SETTINGS PANEL ---------- */
     .settings-panel {
       background: var(--bg-surface); border-radius: var(--radius-lg);
       padding: 1.4rem 1.25rem 1.25rem; border: 1px solid var(--border-subtle);
@@ -120,13 +115,13 @@
       letter-spacing: 0.05em; color: var(--text-muted);
     }
 
-    .input-item input {
+    .input-item input, .input-item select {
       padding: 0.55rem 0.7rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
       font-size: 0.9rem; font-weight: 600; font-family: var(--font); background: var(--bg-deep);
       color: var(--text-primary); transition: border-color 0.15s, box-shadow 0.15s; width: 100%; min-width: 0;
     }
 
-    .input-item input:focus {
+    .input-item input:focus, .input-item select:focus {
       outline: none; border-color: var(--green-mid); box-shadow: 0 0 0 3px var(--green-glow);
     }
 
@@ -148,7 +143,6 @@
 
     .settings-footer .chip strong { color: var(--lime); font-weight: 700; }
 
-    /* ---------- METRICS ---------- */
     .metrics-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 0.9rem; margin-bottom: 1.5rem;
@@ -206,7 +200,6 @@
     .badge.positive { background: var(--green-glow); color: var(--green-bright); border: 1px solid var(--border-accent); }
     .badge.negative { background: var(--red-glow); color: var(--red); border: 1px solid #4a2020; }
 
-    /* ---------- CHARTS ---------- */
     .plots-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
     .chart-card {
       background: var(--bg-card); border-radius: var(--radius-md); padding: 1.1rem 1rem 0.8rem;
@@ -223,7 +216,6 @@
     .chart-container { position: relative; height: 150px; width: 100%; margin-bottom: 0.3rem; }
     canvas { display: block; max-width: 100%; }
 
-    /* ---------- TABLE ---------- */
     .df-preview {
       background: var(--bg-card); border-radius: var(--radius-md); padding: 1.2rem 1.1rem 0.7rem;
       border: 1px solid var(--border-subtle); margin-bottom: 1.5rem; overflow-x: auto;
@@ -259,13 +251,11 @@
     tr:hover td { background: var(--bg-card-hover); }
     .usd-cell { color: var(--green-bright); font-weight: 600; }
 
-    /* ---------- FOOTNOTE ---------- */
     .footnote {
       font-size: 0.68rem; color: var(--text-muted); text-align: center;
       border-top: 1px solid var(--border-subtle); padding-top: 1.1rem; line-height: 1.5;
     }
 
-    /* ---------- RESPONSIVE ---------- */
     @media (max-width: 900px) {
       .plots-row { grid-template-columns: 1fr; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
@@ -275,7 +265,7 @@
       body { padding: 1.1rem 0.8rem 2rem; }
       .settings-panel { padding: 1.1rem 0.9rem; }
       .input-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem 0.6rem; }
-      .input-item input { padding: 0.5rem 0.55rem; font-size: 0.85rem; }
+      .input-item input, .input-item select { padding: 0.5rem 0.55rem; font-size: 0.85rem; }
       .metrics-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
       .metric-card { padding: 0.9rem 0.8rem 0.8rem; }
       .metric-value { font-size: 1.3rem; }
@@ -299,13 +289,9 @@
 <body>
 <div class="container">
   
-  <!-- ========================================== -->
-  <!-- SECTION 1: ORIGINAL LIQUIDITY EQUILIBRIUM  -->
-  <!-- ========================================== -->
+  <!-- SECTION 1: ORIGINAL LIQUIDITY EQUILIBRIUM -->
   <div class="header">
-    <h1>
-      <span>Liquidity <span class="accent">Equilibrium</span></span>
-    </h1>
+    <h1><span>Liquidity <span class="accent">Equilibrium</span></span></h1>
     <span class="live-badge"><span class="dot"></span> Live Model</span>
   </div>
   <div class="subhead">
@@ -344,9 +330,7 @@
   <div class="df-preview">
     <div class="df-title">📊 Multiplier breakdown</div>
     <table id="dfTable">
-      <thead>
-        <tr><th>multiplier</th><th>sps</th><th>glint</th><th>sales</th><th>sps (USD)</th></tr>
-      </thead>
+      <thead><tr><th>multiplier</th><th>sps</th><th>glint</th><th>sales</th><th>sps (USD)</th></tr></thead>
       <tbody id="dfBody"></tbody>
     </table>
   </div>
@@ -355,30 +339,33 @@
     glint net includes EOS · reserve & days-until-zero based on current net daily · all values real-time
   </div>
 
-  <!-- ========================================== -->
-  <!-- SECTION DIVIDER                            -->
-  <!-- ========================================== -->
+  <!-- SECTION DIVIDER -->
   <div class="section-divider"><span>Land Calculator</span></div>
 
-  <!-- ========================================== -->
-  <!-- SECTION 2: SPLINTERLANDS LAND CALCULATOR   -->
-  <!-- ========================================== -->
+  <!-- SECTION 2: LAND CALCULATOR -->
   <div class="header">
-    <h1>
-      <span>Land <span class="accent">Equilibrium</span></span>
-    </h1>
+    <h1><span>Land <span class="accent">Equilibrium</span></span></h1>
     <span class="live-badge"><span class="dot"></span> Live Model</span>
   </div>
   <div class="subhead">
-    Splinterlands Grain Production · USD/DEC conversion · Plot & Synergy Multipliers
+    Splinterlands Grain Production · flexible per-card PP · synergy toggle · USD/DEC conversion
   </div>
 
   <div class="settings-panel">
     <div class="input-grid">
-      <div class="input-item"><label>Base PP / Card</label><input type="number" id="pp" value="10000" step="1000" min="0" inputmode="decimal"></div>
-      <div class="input-item"><label>Cards / Plot</label><input type="number" id="num_crd" value="5" step="1" min="1" max="6" inputmode="numeric"></div>
+      <div class="input-item" style="grid-column: 1 / -1;">
+        <label>Card PP (comma-separated, per card)</label>
+        <input type="text" id="card_pps" value="20000,10000,10000,10000,10000" inputmode="numeric">
+      </div>
+      <div class="input-item">
+        <label>Synergy TRUE/FALSE</label>
+        <select id="synergy_on">
+          <option value="1" selected>TRUE (+10%)</option>
+          <option value="0">FALSE (0%)</option>
+        </select>
+      </div>
+      <div class="input-item"><label>Synergy %</label><input type="number" id="synergy" value="0.10" step="0.05" min="0" max="1" inputmode="decimal"></div>
       <div class="input-item"><label>Total Plots</label><input type="number" id="plts" value="10" step="1" min="1" inputmode="numeric"></div>
-      <div class="input-item"><label>Element Synergy</label><input type="number" id="synergy" value="0.10" step="0.05" min="0" max="1" inputmode="decimal"></div>
       <div class="input-item"><label>Plot Bonus (Rare/Epic)</label><input type="number" id="plot_bonus" value="0.10" step="0.05" min="0" max="2" inputmode="decimal"></div>
       <div class="input-item"><label>Totem Bonus</label><input type="number" id="totem" value="0.25" step="0.05" min="0" max="2" inputmode="decimal"></div>
       <div class="input-item"><label>Harvest Cycle (Days)</label><input type="number" id="days" value="4" step="1" min="1" max="6" inputmode="numeric"></div>
@@ -390,6 +377,7 @@
       <span class="chip">🍽️ Food Consumption: <strong>0.01 PP/h</strong></span>
       <span class="chip">⚡ Production: <strong>0.02 PP/h</strong></span>
       <span class="chip">🔄 Swap Fee: <strong>10%</strong></span>
+      <span class="chip">📏 Base PP cap: <strong>100,000/plot</strong></span>
     </div>
   </div>
 
@@ -412,7 +400,7 @@
   </div>
 
   <div class="footnote">
-    Based on Splinterlands Land Mechanics · food consumption uses Base PP · harvest tax 10% · swap fee 10%
+    Based on Splinterlands Land Mechanics · food consumption uses Base PP · harvest tax 10% · swap fee 10% · base PP capped at 100,000/plot
   </div>
 
 </div>
@@ -538,14 +526,18 @@
   })();
 
   // ==========================================
-  // SCRIPT 2: SPLINTERLANDS LAND CALCULATOR
+  // SCRIPT 2: SPLINTERLANDS LAND CALCULATOR (FLEXIBLE PP)
   // ==========================================
   (function() {
     const inputs = {
-      pp: document.getElementById('pp'), num_crd: document.getElementById('num_crd'),
-      plts: document.getElementById('plts'), synergy: document.getElementById('synergy'),
-      plot_bonus: document.getElementById('plot_bonus'), totem: document.getElementById('totem'),
-      days: document.getElementById('days'), decswp: document.getElementById('decswp'),
+      card_pps: document.getElementById('card_pps'),
+      synergy_on: document.getElementById('synergy_on'),
+      synergy: document.getElementById('synergy'),
+      plts: document.getElementById('plts'),
+      plot_bonus: document.getElementById('plot_bonus'),
+      totem: document.getElementById('totem'),
+      days: document.getElementById('days'),
+      decswp: document.getElementById('decswp'),
       usd_dec: document.getElementById('usd_dec'),
     };
 
@@ -555,42 +547,88 @@
     let chartGrain, chartDec, chartUsd;
     const val = (id) => { let n = parseFloat(inputs[id].value); return isNaN(n) ? 0 : n; };
 
+    function parseCardPPs(raw) {
+      return raw
+        .split(/[,\s]+/)
+        .map(s => parseFloat(s))
+        .filter(n => !isNaN(n) && n > 0);
+    }
+
     class LandModel {
-      constructor({ pp, num_crd, plts, synergy, plot_bonus, totem, days, decswp, usd_dec }) {
-        this.pp = pp; this.num_crd = num_crd; this.plts = plts;
-        this.synergy = synergy; this.plot_bonus = plot_bonus; this.totem = totem;
-        this.days = days; this.decswp = decswp; this.usd_dec = usd_dec;
-        this.prod_rate = 0.02; this.eat_rate = 0.01; this.tax = 0.10; this.swap_fee = 0.10;
+      constructor({ cardPPs, plts, synergy, plot_bonus, totem, days, decswp, usd_dec }) {
+        this.cardPPs = cardPPs;
+        this.plts = plts;
+        this.synergy = synergy;
+        this.plot_bonus = plot_bonus;
+        this.totem = totem;
+        this.days = days;
+        this.decswp = decswp;
+        this.usd_dec = usd_dec;
+        this.prod_rate = 0.02;
+        this.eat_rate = 0.01;
+        this.tax = 0.10;
+        this.swap_fee = 0.10;
+        this.base_pp_cap = 100000;
       }
+
       calculate(overrideDays = null) {
         const runDays = overrideDays !== null ? overrideDays : this.days;
         const hours = runDays * 24;
-        const basePPPerPlot = this.pp * this.num_crd, totalBasePP = basePPPerPlot * this.plts;
+
+        const basePPPerPlot = this.cardPPs.reduce((a, b) => a + b, 0);
+        const cappedBasePerPlot = Math.min(basePPPerPlot, this.base_pp_cap);
+        const totalBasePP = cappedBasePerPlot * this.plts;
+
         const totalBonus = this.synergy + this.plot_bonus + this.totem;
-        const boostedPPPerPlot = basePPPerPlot * (1 + totalBonus), totalBoostedPP = boostedPPPerPlot * this.plts;
+        const boostedPerPlot = cappedBasePerPlot * (1 + totalBonus);
+        const totalBoostedPP = boostedPerPlot * this.plts;
+
         const gross = totalBoostedPP * this.prod_rate * hours;
         const cons = totalBasePP * this.eat_rate * hours;
+
         const netAfterTax = (gross - cons) * (1 - this.tax);
         const decBeforeFee = netAfterTax * this.decswp;
         const decAfterFee = decBeforeFee * (1 - this.swap_fee);
         const usdValue = decAfterFee * this.usd_dec;
-        return { basePPPerPlot, totalBasePP, totalBonus, totalBoostedPP, gross, cons, netAfterTax, decBeforeFee, decAfterFee, usdValue };
+
+        return {
+          basePPPerPlot,
+          cappedBasePerPlot,
+          totalBasePP,
+          totalBonus,
+          totalBoostedPP,
+          gross,
+          cons,
+          netAfterTax,
+          decBeforeFee,
+          decAfterFee,
+          usdValue,
+        };
       }
     }
 
     function updateAll() {
-      const pp = val('pp'), num_crd = val('num_crd'), plts = val('plts'), synergy = val('synergy');
-      const plot_bonus = val('plot_bonus'), totem = val('totem'), days = Math.max(1, val('days'));
-      const decswp = val('decswp'), usd_dec = val('usd_dec');
+      const cardPPs = parseCardPPs(inputs.card_pps.value);
+      const plts = Math.max(1, val('plts'));
+      const synergyOn = val('synergy_on') === 1;
+      const synergy = synergyOn ? val('synergy') : 0;
+      const plot_bonus = val('plot_bonus');
+      const totem = val('totem');
+      const days = Math.max(1, Math.min(6, val('days')));
+      const decswp = val('decswp');
+      const usd_dec = val('usd_dec');
 
-      const model = new LandModel({ pp, num_crd, plts, synergy, plot_bonus, totem, days, decswp, usd_dec });
-      const daily = model.calculate(1), cycle = model.calculate(days), weekly = model.calculate(7);
+      const model = new LandModel({ cardPPs, plts, synergy, plot_bonus, totem, days, decswp, usd_dec });
+      const daily = model.calculate(1);
+      const cycle = model.calculate(days);
+      const weekly = model.calculate(7);
 
       const cards = [
         { label: 'Net Grain / Day', value: daily.netAfterTax.toFixed(0), sub: `Total for ${days} days: ${cycle.netAfterTax.toFixed(0)}`, highlight: true },
         { label: 'Weekly DEC (Net)', value: weekly.decAfterFee.toFixed(0), sub: `Daily avg: ${daily.decAfterFee.toFixed(1)} DEC`, highlight: true },
         { label: 'Weekly USD Profit', value: `$${weekly.usdValue.toFixed(2)}`, sub: `Daily avg: $${daily.usdValue.toFixed(2)}`, highlight: true },
-        { label: 'Total Boosted PP', value: daily.totalBoostedPP.toFixed(0), sub: `Base: ${daily.totalBasePP.toFixed(0)} · Bonus: +${(daily.totalBonus*100).toFixed(0)}%`, highlight: false },
+        { label: 'Base PP / Plot', value: daily.cappedBasePerPlot.toFixed(0), sub: `Raw sum: ${daily.basePPPerPlot.toFixed(0)} · Bonus: +${(daily.totalBonus*100).toFixed(0)}%`, highlight: false },
+        { label: 'Total Boosted PP', value: daily.totalBoostedPP.toFixed(0), sub: `Base: ${daily.totalBasePP.toFixed(0)} · Synergy: ${synergyOn ? 'ON' : 'OFF'}`, highlight: false },
         { label: 'Total Gross Grain', value: cycle.gross.toFixed(0), sub: `Worker Food: ${cycle.cons.toFixed(0)}`, highlight: false }
       ];
 
