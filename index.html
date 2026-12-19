@@ -26,6 +26,8 @@
       --lime-glow: #a3e63522;
       --red: #ef4444;
       --red-glow: #ef444422;
+      --amber: #f59e0b;
+      --amber-glow: #f59e0b22;
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -256,6 +258,174 @@
       border-top: 1px solid var(--border-subtle); padding-top: 1.1rem; line-height: 1.5;
     }
 
+    /* ---------- ADVANCED TODO CHECKLIST ---------- */
+    .todo-panel {
+      background: var(--bg-surface); border-radius: var(--radius-lg);
+      padding: 1.4rem 1.25rem 1.25rem; border: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem; box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    }
+
+    .todo-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .todo-stats {
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;
+    }
+
+    .todo-stat-chip {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      padding: 0.28rem 0.65rem; border-radius: 40px;
+      font-size: 0.7rem; font-weight: 600; color: var(--text-secondary);
+    }
+    .todo-stat-chip strong { color: var(--lime); font-weight: 700; }
+
+    .todo-progress-wrap {
+      flex: 1; min-width: 160px; max-width: 340px;
+    }
+    .todo-progress-track {
+      height: 8px; border-radius: 40px; background: var(--bg-deep);
+      border: 1px solid var(--border-subtle); overflow: hidden;
+    }
+    .todo-progress-fill {
+      height: 100%; width: 0%; border-radius: 40px;
+      background: linear-gradient(90deg, var(--green-mid), var(--lime));
+      transition: width 0.25s ease;
+    }
+    .todo-progress-label {
+      font-size: 0.65rem; color: var(--text-muted); margin-top: 0.3rem;
+      display: flex; justify-content: space-between; font-weight: 600;
+    }
+
+    .todo-add-row {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem;
+    }
+    .todo-add-row input[type="text"] {
+      flex: 1; min-width: 180px;
+      padding: 0.55rem 0.7rem; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); background: var(--bg-deep);
+      color: var(--text-primary); font-family: var(--font); font-size: 0.88rem; font-weight: 500;
+    }
+    .todo-add-row input[type="text"]:focus {
+      outline: none; border-color: var(--green-mid); box-shadow: 0 0 0 3px var(--green-glow);
+    }
+    .todo-add-row select {
+      padding: 0.55rem 0.7rem; border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); background: var(--bg-deep);
+      color: var(--text-primary); font-family: var(--font); font-size: 0.85rem; font-weight: 600;
+    }
+    .todo-add-row select:focus {
+      outline: none; border-color: var(--green-mid);
+    }
+
+    .todo-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.55rem 0.95rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-accent); background: var(--green-dark);
+      color: var(--green-bright); font-family: var(--font); font-size: 0.82rem;
+      font-weight: 700; cursor: pointer; transition: 0.15s; white-space: nowrap;
+    }
+    .todo-btn:hover { background: #1b7a3f; border-color: var(--green-mid); }
+    .todo-btn.ghost {
+      background: transparent; border-color: var(--border-subtle); color: var(--text-secondary);
+    }
+    .todo-btn.ghost:hover { border-color: var(--border-accent); color: var(--text-primary); }
+    .todo-btn.danger {
+      background: transparent; border-color: #4a2020; color: var(--red);
+    }
+    .todo-btn.danger:hover { background: var(--red-glow); }
+
+    .todo-filters {
+      display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem;
+    }
+    .todo-filter-btn {
+      padding: 0.32rem 0.75rem; border-radius: 40px;
+      border: 1px solid var(--border-subtle); background: var(--bg-card);
+      color: var(--text-secondary); font-family: var(--font);
+      font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .todo-filter-btn.active {
+      background: var(--green-dark); border-color: var(--green-mid);
+      color: var(--green-bright);
+    }
+
+    .todo-list { display: flex; flex-direction: column; gap: 0.55rem; }
+
+    .todo-item {
+      display: flex; align-items: flex-start; gap: 0.7rem;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 0.7rem 0.8rem;
+      transition: border-color 0.15s, opacity 0.2s;
+    }
+    .todo-item:hover { border-color: var(--border-accent); }
+    .todo-item.done { opacity: 0.55; }
+    .todo-item.done .todo-text { text-decoration: line-through; color: var(--text-muted); }
+    .todo-item.high-prio { border-left: 3px solid var(--red); }
+    .todo-item.med-prio { border-left: 3px solid var(--amber); }
+    .todo-item.low-prio { border-left: 3px solid var(--green-mid); }
+
+    .todo-checkbox {
+      appearance: none; -webkit-appearance: none;
+      width: 20px; height: 20px; min-width: 20px;
+      border: 1.5px solid var(--border-accent); border-radius: 6px;
+      background: var(--bg-deep); cursor: pointer; margin-top: 1px;
+      position: relative; transition: 0.15s;
+    }
+    .todo-checkbox:checked {
+      background: var(--green-mid); border-color: var(--green-mid);
+    }
+    .todo-checkbox:checked::after {
+      content: '✓'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #04130a; font-size: 0.8rem; font-weight: 900;
+    }
+
+    .todo-content { flex: 1; min-width: 0; }
+    .todo-text {
+      font-size: 0.88rem; font-weight: 500; color: var(--text-primary);
+      word-break: break-word; line-height: 1.4;
+    }
+    .todo-meta {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem;
+      align-items: center;
+    }
+    .todo-tag {
+      font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.03em; padding: 0.12rem 0.45rem; border-radius: 30px;
+    }
+    .todo-tag.prio-high { background: var(--red-glow); color: var(--red); }
+    .todo-tag.prio-med { background: var(--amber-glow); color: var(--amber); }
+    .todo-tag.prio-low { background: var(--green-glow); color: var(--green-bright); }
+    .todo-tag.cat { background: var(--bg-deep); color: var(--text-muted); border: 1px solid var(--border-subtle); }
+    .todo-date { font-size: 0.62rem; color: var(--text-muted); font-weight: 500; }
+
+    .todo-actions {
+      display: flex; gap: 0.3rem; align-items: center; flex-shrink: 0;
+    }
+    .todo-icon-btn {
+      background: transparent; border: 1px solid transparent; border-radius: 8px;
+      padding: 0.25rem 0.45rem; cursor: pointer; font-size: 0.78rem;
+      color: var(--text-muted); transition: 0.15s; line-height: 1;
+    }
+    .todo-icon-btn:hover { background: var(--bg-deep); color: var(--text-primary); border-color: var(--border-subtle); }
+    .todo-icon-btn.del:hover { color: var(--red); border-color: #4a2020; }
+
+    .todo-empty {
+      text-align: center; padding: 1.5rem 1rem; color: var(--text-muted);
+      font-size: 0.8rem; border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-sm); background: var(--bg-deep);
+    }
+
+    .todo-footer {
+      margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid var(--border-subtle);
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      justify-content: space-between;
+    }
+    .todo-footer-note { font-size: 0.66rem; color: var(--text-muted); }
+
     @media (max-width: 900px) {
       .plots-row { grid-template-columns: 1fr; }
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
@@ -276,6 +446,7 @@
       table { font-size: 0.72rem; min-width: 420px; }
       th, td { padding: 0.5rem 0.45rem; }
       .header { gap: 0.4rem 0.6rem; }
+      .todo-panel { padding: 1.1rem 0.9rem; }
     }
 
     @media (max-width: 400px) {
@@ -283,12 +454,83 @@
       .input-item label { font-size: 0.6rem; }
       .metrics-grid { grid-template-columns: 1fr; }
       .metric-card { padding: 0.85rem 0.8rem; }
+      .todo-add-row { flex-direction: column; }
     }
   </style>
 </head>
 <body>
 <div class="container">
-  
+
+  <!-- ========================================== -->
+  <!-- SECTION 0: ADVANCED TODO CHECKLIST          -->
+  <!-- ========================================== -->
+  <div class="header">
+    <h1><span>Land <span class="accent">Todo</span> Checklist</span></h1>
+    <span class="live-badge"><span class="dot"></span> Local Saved</span>
+  </div>
+  <div class="subhead">
+    Track your Splinterlands land setup tasks · priority, category, filters, progress · auto-saved in browser
+  </div>
+
+  <div class="todo-panel">
+    <div class="todo-topbar">
+      <div class="todo-stats">
+        <span class="todo-stat-chip">Total: <strong id="todoTotal">0</strong></span>
+        <span class="todo-stat-chip">Done: <strong id="todoDone">0</strong></span>
+        <span class="todo-stat-chip">Open: <strong id="todoOpen">0</strong></span>
+        <span class="todo-stat-chip">High Priority: <strong id="todoHigh">0</strong></span>
+      </div>
+      <div class="todo-progress-wrap">
+        <div class="todo-progress-track"><div class="todo-progress-fill" id="todoProgressFill"></div></div>
+        <div class="todo-progress-label">
+          <span>Progress</span>
+          <span id="todoProgressPct">0%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="todo-add-row">
+      <input type="text" id="todoInput" placeholder="Add a task (e.g. Stake DEC on 15 plots)..." maxlength="160">
+      <select id="todoPriority">
+        <option value="high">🔴 High</option>
+        <option value="med" selected>🟡 Medium</option>
+        <option value="low">🟢 Low</option>
+      </select>
+      <select id="todoCategory">
+        <option value="General">General</option>
+        <option value="Setup">Setup</option>
+        <option value="DEC">DEC</option>
+        <option value="Cards">Cards</option>
+        <option value="Plots">Plots</option>
+        <option value="Harvest">Harvest</option>
+        <option value="Market">Market</option>
+      </select>
+      <button class="todo-btn" id="todoAddBtn">＋ Add Task</button>
+    </div>
+
+    <div class="todo-filters">
+      <button class="todo-filter-btn active" data-filter="all">All</button>
+      <button class="todo-filter-btn" data-filter="open">Open</button>
+      <button class="todo-filter-btn" data-filter="done">Done</button>
+      <button class="todo-filter-btn" data-filter="high">High Priority</button>
+    </div>
+
+    <div class="todo-list" id="todoList"></div>
+
+    <div class="todo-footer">
+      <span class="todo-footer-note">Tasks auto-save to localStorage · click checkbox to complete</span>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button class="todo-btn ghost" id="todoClearDone">Clear Done</button>
+        <button class="todo-btn danger" id="todoClearAll">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SECTION DIVIDER                            -->
+  <!-- ========================================== -->
+  <div class="section-divider"><span>Liquidity Equilibrium</span></div>
+
   <!-- SECTION 1: ORIGINAL LIQUIDITY EQUILIBRIUM -->
   <div class="header">
     <h1><span>Liquidity <span class="accent">Equilibrium</span></span></h1>
@@ -406,6 +648,180 @@
 </div>
 
 <script>
+  // ==========================================
+  // SCRIPT 0: ADVANCED TODO CHECKLIST
+  // ==========================================
+  (function() {
+    const STORAGE_KEY = 'land_todo_v1';
+    const listEl = document.getElementById('todoList');
+    const inputEl = document.getElementById('todoInput');
+    const prioEl = document.getElementById('todoPriority');
+    const catEl = document.getElementById('todoCategory');
+    const addBtn = document.getElementById('todoAddBtn');
+    const clearDoneBtn = document.getElementById('todoClearDone');
+    const clearAllBtn = document.getElementById('todoClearAll');
+
+    const totalEl = document.getElementById('todoTotal');
+    const doneEl = document.getElementById('todoDone');
+    const openEl = document.getElementById('todoOpen');
+    const highEl = document.getElementById('todoHigh');
+    const progressFill = document.getElementById('todoProgressFill');
+    const progressPct = document.getElementById('todoProgressPct');
+
+    const filterBtns = document.querySelectorAll('.todo-filter-btn');
+
+    let todos = loadTodos();
+    let activeFilter = 'all';
+
+    function loadTodos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultTodos();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : defaultTodos();
+      } catch (e) {
+        return defaultTodos();
+      }
+    }
+
+    function defaultTodos() {
+      return [
+        { id: uid(), text: 'Stake 10,000 DEC per max-level card on all plots', done: false, priority: 'high', category: 'DEC', created: Date.now() },
+        { id: uid(), text: 'Confirm Element Synergy TRUE/FALSE per card', done: false, priority: 'high', category: 'Cards', created: Date.now() },
+        { id: uid(), text: 'Set harvest reminder every 4–6 days', done: false, priority: 'med', category: 'Harvest', created: Date.now() },
+        { id: uid(), text: 'Check Grain → DEC rate before swapping', done: false, priority: 'med', category: 'Market', created: Date.now() },
+      ];
+    }
+
+    function saveTodos() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(todos)); } catch (e) {}
+    }
+
+    function uid() {
+      return 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function render() {
+      const filtered = todos.filter(t => {
+        if (activeFilter === 'open') return !t.done;
+        if (activeFilter === 'done') return t.done;
+        if (activeFilter === 'high') return t.priority === 'high';
+        return true;
+      });
+
+      // stats
+      const total = todos.length;
+      const done = todos.filter(t => t.done).length;
+      const open = total - done;
+      const high = todos.filter(t => t.priority === 'high' && !t.done).length;
+      totalEl.textContent = total;
+      doneEl.textContent = done;
+      openEl.textContent = open;
+      highEl.textContent = high;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      progressFill.style.width = pct + '%';
+      progressPct.textContent = pct + '%';
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="todo-empty">No tasks match this filter. Add one above.</div>`;
+        return;
+      }
+
+      // sort: open first, then high > med > low, then newest
+      const prioRank = { high: 0, med: 1, low: 2 };
+      const sorted = [...filtered].sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        if (prioRank[a.priority] !== prioRank[b.priority]) return prioRank[a.priority] - prioRank[b.priority];
+        return b.created - a.created;
+      });
+
+      listEl.innerHTML = sorted.map(t => {
+        const prioClass = t.priority === 'high' ? 'high-prio' : t.priority === 'med' ? 'med-prio' : 'low-prio';
+        const prioLabel = t.priority === 'high' ? 'High' : t.priority === 'med' ? 'Medium' : 'Low';
+        const prioTag = t.priority === 'high' ? 'prio-high' : t.priority === 'med' ? 'prio-med' : 'prio-low';
+        return `
+          <div class="todo-item ${t.done ? 'done' : ''} ${prioClass}" data-id="${t.id}">
+            <input type="checkbox" class="todo-checkbox" ${t.done ? 'checked' : ''} data-action="toggle">
+            <div class="todo-content">
+              <div class="todo-text">${escapeHtml(t.text)}</div>
+              <div class="todo-meta">
+                <span class="todo-tag ${prioTag}">${prioLabel}</span>
+                <span class="todo-tag cat">${escapeHtml(t.category || 'General')}</span>
+                <span class="todo-date">${new Date(t.created).toLocaleDateString()}</span>
+              </div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-icon-btn del" data-action="delete" title="Delete">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function addTodo() {
+      const text = inputEl.value.trim();
+      if (!text) return;
+      todos.push({
+        id: uid(),
+        text,
+        done: false,
+        priority: prioEl.value,
+        category: catEl.value,
+        created: Date.now(),
+      });
+      inputEl.value = '';
+      saveTodos();
+      render();
+    }
+
+    listEl.addEventListener('click', (e) => {
+      const item = e.target.closest('.todo-item');
+      if (!item) return;
+      const id = item.dataset.id;
+      const action = e.target.dataset.action;
+      if (action === 'toggle') {
+        const t = todos.find(x => x.id === id);
+        if (t) { t.done = e.target.checked; saveTodos(); render(); }
+      } else if (action === 'delete') {
+        todos = todos.filter(x => x.id !== id);
+        saveTodos();
+        render();
+      }
+    });
+
+    addBtn.addEventListener('click', addTodo);
+    inputEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') addTodo(); });
+
+    clearDoneBtn.addEventListener('click', () => {
+      todos = todos.filter(t => !t.done);
+      saveTodos();
+      render();
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      if (todos.length && confirm('Clear ALL tasks? This cannot be undone.')) {
+        todos = [];
+        saveTodos();
+        render();
+      }
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    render();
+  })();
+
   // ==========================================
   // SCRIPT 1: LIQUIDITY EQUILIBRIUM (ORIGINAL)
   // ==========================================
